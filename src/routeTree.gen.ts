@@ -18,6 +18,7 @@ import { Route as PercorsiIndexRouteImport } from './routes/percorsi.index'
 import { Route as PercorsiSlugRouteImport } from './routes/percorsi.$slug'
 import { Route as PrimoColloquioIndexRouteImport } from './routes/primo-colloquio.index'
 import { Route as PrimoColloquioSlugRouteImport } from './routes/primo-colloquio.$slug'
+import { Route as PrimoColloquioRichiediRouteImport } from './routes/primo-colloquio.richiedi'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -64,6 +65,11 @@ const PrimoColloquioSlugRoute = PrimoColloquioSlugRouteImport.update({
   path: '/primo-colloquio/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrimoColloquioRichiediRoute = PrimoColloquioRichiediRouteImport.update({
+  id: '/primo-colloquio/richiedi',
+  path: '/primo-colloquio/richiedi',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -71,6 +77,7 @@ export interface FileRoutesByFullPath {
   '/gli-studi/$slug': typeof GliStudiSlugRoute
   '/percorsi/$slug': typeof PercorsiSlugRoute
   '/primo-colloquio/$slug': typeof PrimoColloquioSlugRoute
+  '/primo-colloquio/richiedi': typeof PrimoColloquioRichiediRoute
   '/come-lavoro/': typeof ComeLavoroIndexRoute
   '/gli-studi/': typeof GliStudiIndexRoute
   '/percorsi/': typeof PercorsiIndexRoute
@@ -82,6 +89,7 @@ export interface FileRoutesByTo {
   '/gli-studi/$slug': typeof GliStudiSlugRoute
   '/percorsi/$slug': typeof PercorsiSlugRoute
   '/primo-colloquio/$slug': typeof PrimoColloquioSlugRoute
+  '/primo-colloquio/richiedi': typeof PrimoColloquioRichiediRoute
   '/come-lavoro': typeof ComeLavoroIndexRoute
   '/gli-studi': typeof GliStudiIndexRoute
   '/percorsi': typeof PercorsiIndexRoute
@@ -94,6 +102,7 @@ export interface FileRoutesById {
   '/gli-studi/$slug': typeof GliStudiSlugRoute
   '/percorsi/$slug': typeof PercorsiSlugRoute
   '/primo-colloquio/$slug': typeof PrimoColloquioSlugRoute
+  '/primo-colloquio/richiedi': typeof PrimoColloquioRichiediRoute
   '/come-lavoro/': typeof ComeLavoroIndexRoute
   '/gli-studi/': typeof GliStudiIndexRoute
   '/percorsi/': typeof PercorsiIndexRoute
@@ -107,6 +116,7 @@ export interface FileRouteTypes {
     | '/gli-studi/$slug'
     | '/percorsi/$slug'
     | '/primo-colloquio/$slug'
+    | '/primo-colloquio/richiedi'
     | '/come-lavoro/'
     | '/gli-studi/'
     | '/percorsi/'
@@ -118,6 +128,7 @@ export interface FileRouteTypes {
     | '/gli-studi/$slug'
     | '/percorsi/$slug'
     | '/primo-colloquio/$slug'
+    | '/primo-colloquio/richiedi'
     | '/come-lavoro'
     | '/gli-studi'
     | '/percorsi'
@@ -129,6 +140,7 @@ export interface FileRouteTypes {
     | '/gli-studi/$slug'
     | '/percorsi/$slug'
     | '/primo-colloquio/$slug'
+    | '/primo-colloquio/richiedi'
     | '/come-lavoro/'
     | '/gli-studi/'
     | '/percorsi/'
@@ -141,6 +153,7 @@ export interface RootRouteChildren {
   GliStudiSlugRoute: typeof GliStudiSlugRoute
   PercorsiSlugRoute: typeof PercorsiSlugRoute
   PrimoColloquioSlugRoute: typeof PrimoColloquioSlugRoute
+  PrimoColloquioRichiediRoute: typeof PrimoColloquioRichiediRoute
   ComeLavoroIndexRoute: typeof ComeLavoroIndexRoute
   GliStudiIndexRoute: typeof GliStudiIndexRoute
   PercorsiIndexRoute: typeof PercorsiIndexRoute
@@ -212,6 +225,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrimoColloquioSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/primo-colloquio/richiedi': {
+      id: '/primo-colloquio/richiedi'
+      path: '/primo-colloquio/richiedi'
+      fullPath: '/primo-colloquio/richiedi'
+      preLoaderRoute: typeof PrimoColloquioRichiediRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -221,6 +241,7 @@ const rootRouteChildren: RootRouteChildren = {
   GliStudiSlugRoute: GliStudiSlugRoute,
   PercorsiSlugRoute: PercorsiSlugRoute,
   PrimoColloquioSlugRoute: PrimoColloquioSlugRoute,
+  PrimoColloquioRichiediRoute: PrimoColloquioRichiediRoute,
   ComeLavoroIndexRoute: ComeLavoroIndexRoute,
   GliStudiIndexRoute: GliStudiIndexRoute,
   PercorsiIndexRoute: PercorsiIndexRoute,
