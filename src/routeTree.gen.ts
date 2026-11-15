@@ -10,33 +10,141 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ComeLavoroIndexRouteImport } from './routes/come-lavoro.index'
+import { Route as ComeLavoroSlugRouteImport } from './routes/come-lavoro.$slug'
+import { Route as GliStudiIndexRouteImport } from './routes/gli-studi.index'
+import { Route as GliStudiSlugRouteImport } from './routes/gli-studi.$slug'
+import { Route as PercorsiIndexRouteImport } from './routes/percorsi.index'
+import { Route as PercorsiSlugRouteImport } from './routes/percorsi.$slug'
+import { Route as PrimoColloquioIndexRouteImport } from './routes/primo-colloquio.index'
+import { Route as PrimoColloquioSlugRouteImport } from './routes/primo-colloquio.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ComeLavoroIndexRoute = ComeLavoroIndexRouteImport.update({
+  id: '/come-lavoro/',
+  path: '/come-lavoro/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComeLavoroSlugRoute = ComeLavoroSlugRouteImport.update({
+  id: '/come-lavoro/$slug',
+  path: '/come-lavoro/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GliStudiIndexRoute = GliStudiIndexRouteImport.update({
+  id: '/gli-studi/',
+  path: '/gli-studi/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GliStudiSlugRoute = GliStudiSlugRouteImport.update({
+  id: '/gli-studi/$slug',
+  path: '/gli-studi/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PercorsiIndexRoute = PercorsiIndexRouteImport.update({
+  id: '/percorsi/',
+  path: '/percorsi/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PercorsiSlugRoute = PercorsiSlugRouteImport.update({
+  id: '/percorsi/$slug',
+  path: '/percorsi/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrimoColloquioIndexRoute = PrimoColloquioIndexRouteImport.update({
+  id: '/primo-colloquio/',
+  path: '/primo-colloquio/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrimoColloquioSlugRoute = PrimoColloquioSlugRouteImport.update({
+  id: '/primo-colloquio/$slug',
+  path: '/primo-colloquio/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/come-lavoro/$slug': typeof ComeLavoroSlugRoute
+  '/gli-studi/$slug': typeof GliStudiSlugRoute
+  '/percorsi/$slug': typeof PercorsiSlugRoute
+  '/primo-colloquio/$slug': typeof PrimoColloquioSlugRoute
+  '/come-lavoro/': typeof ComeLavoroIndexRoute
+  '/gli-studi/': typeof GliStudiIndexRoute
+  '/percorsi/': typeof PercorsiIndexRoute
+  '/primo-colloquio/': typeof PrimoColloquioIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/come-lavoro/$slug': typeof ComeLavoroSlugRoute
+  '/gli-studi/$slug': typeof GliStudiSlugRoute
+  '/percorsi/$slug': typeof PercorsiSlugRoute
+  '/primo-colloquio/$slug': typeof PrimoColloquioSlugRoute
+  '/come-lavoro': typeof ComeLavoroIndexRoute
+  '/gli-studi': typeof GliStudiIndexRoute
+  '/percorsi': typeof PercorsiIndexRoute
+  '/primo-colloquio': typeof PrimoColloquioIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/come-lavoro/$slug': typeof ComeLavoroSlugRoute
+  '/gli-studi/$slug': typeof GliStudiSlugRoute
+  '/percorsi/$slug': typeof PercorsiSlugRoute
+  '/primo-colloquio/$slug': typeof PrimoColloquioSlugRoute
+  '/come-lavoro/': typeof ComeLavoroIndexRoute
+  '/gli-studi/': typeof GliStudiIndexRoute
+  '/percorsi/': typeof PercorsiIndexRoute
+  '/primo-colloquio/': typeof PrimoColloquioIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/come-lavoro/$slug'
+    | '/gli-studi/$slug'
+    | '/percorsi/$slug'
+    | '/primo-colloquio/$slug'
+    | '/come-lavoro/'
+    | '/gli-studi/'
+    | '/percorsi/'
+    | '/primo-colloquio/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/come-lavoro/$slug'
+    | '/gli-studi/$slug'
+    | '/percorsi/$slug'
+    | '/primo-colloquio/$slug'
+    | '/come-lavoro'
+    | '/gli-studi'
+    | '/percorsi'
+    | '/primo-colloquio'
+  id:
+    | '__root__'
+    | '/'
+    | '/come-lavoro/$slug'
+    | '/gli-studi/$slug'
+    | '/percorsi/$slug'
+    | '/primo-colloquio/$slug'
+    | '/come-lavoro/'
+    | '/gli-studi/'
+    | '/percorsi/'
+    | '/primo-colloquio/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ComeLavoroSlugRoute: typeof ComeLavoroSlugRoute
+  GliStudiSlugRoute: typeof GliStudiSlugRoute
+  PercorsiSlugRoute: typeof PercorsiSlugRoute
+  PrimoColloquioSlugRoute: typeof PrimoColloquioSlugRoute
+  ComeLavoroIndexRoute: typeof ComeLavoroIndexRoute
+  GliStudiIndexRoute: typeof GliStudiIndexRoute
+  PercorsiIndexRoute: typeof PercorsiIndexRoute
+  PrimoColloquioIndexRoute: typeof PrimoColloquioIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +156,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/come-lavoro/': {
+      id: '/come-lavoro/'
+      path: '/come-lavoro'
+      fullPath: '/come-lavoro/'
+      preLoaderRoute: typeof ComeLavoroIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/come-lavoro/$slug': {
+      id: '/come-lavoro/$slug'
+      path: '/come-lavoro/$slug'
+      fullPath: '/come-lavoro/$slug'
+      preLoaderRoute: typeof ComeLavoroSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gli-studi/': {
+      id: '/gli-studi/'
+      path: '/gli-studi'
+      fullPath: '/gli-studi/'
+      preLoaderRoute: typeof GliStudiIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gli-studi/$slug': {
+      id: '/gli-studi/$slug'
+      path: '/gli-studi/$slug'
+      fullPath: '/gli-studi/$slug'
+      preLoaderRoute: typeof GliStudiSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/percorsi/': {
+      id: '/percorsi/'
+      path: '/percorsi'
+      fullPath: '/percorsi/'
+      preLoaderRoute: typeof PercorsiIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/percorsi/$slug': {
+      id: '/percorsi/$slug'
+      path: '/percorsi/$slug'
+      fullPath: '/percorsi/$slug'
+      preLoaderRoute: typeof PercorsiSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/primo-colloquio/': {
+      id: '/primo-colloquio/'
+      path: '/primo-colloquio'
+      fullPath: '/primo-colloquio/'
+      preLoaderRoute: typeof PrimoColloquioIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/primo-colloquio/$slug': {
+      id: '/primo-colloquio/$slug'
+      path: '/primo-colloquio/$slug'
+      fullPath: '/primo-colloquio/$slug'
+      preLoaderRoute: typeof PrimoColloquioSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ComeLavoroSlugRoute: ComeLavoroSlugRoute,
+  GliStudiSlugRoute: GliStudiSlugRoute,
+  PercorsiSlugRoute: PercorsiSlugRoute,
+  PrimoColloquioSlugRoute: PrimoColloquioSlugRoute,
+  ComeLavoroIndexRoute: ComeLavoroIndexRoute,
+  GliStudiIndexRoute: GliStudiIndexRoute,
+  PercorsiIndexRoute: PercorsiIndexRoute,
+  PrimoColloquioIndexRoute: PrimoColloquioIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
