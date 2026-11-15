@@ -6,7 +6,6 @@ import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import {
   MAPS_URL,
@@ -81,7 +80,7 @@ function RequestPage() {
           <Reveal className="rounded-[2rem] border border-border/70 bg-card p-8 md:p-10">
             <form onSubmit={onSubmit} noValidate className="grid gap-8">
               <div className="grid gap-2">
-                <Label htmlFor="name" className="eyebrow">Come ti chiami?</Label>
+                <label htmlFor="name" className="eyebrow">Come ti chiami?</label>
                 <Input
                   id="name"
                   autoComplete="name"
@@ -120,7 +119,7 @@ function RequestPage() {
               </fieldset>
 
               <div className="grid gap-2">
-                <Label htmlFor="message" className="eyebrow">Vuoi aggiungere qualcosa? (facoltativo)</Label>
+                <label htmlFor="message" className="eyebrow">Vuoi aggiungere qualcosa? (facoltativo)</label>
                 <Textarea
                   id="message"
                   rows={4}
@@ -145,7 +144,7 @@ function RequestPage() {
             </form>
           </Reveal>
 
-          <Reveal delay={120} className="grain relative flex flex-col gap-6 overflow-hidden rounded-[2rem] bg-forest p-8 text-cream md:p-10">
+          <Reveal delay={120} className="grain relative flex flex-col gap-6 self-start overflow-hidden rounded-[2rem] bg-forest p-8 text-cream md:p-10">
             <h2 className="text-3xl text-cream">Altri modi per contattarmi</h2>
             <a href={PRACTICE.phoneHref} className="group flex items-center gap-4">
               <span className="grid size-12 place-items-center rounded-full bg-cream/10 transition-colors group-hover:bg-peach group-hover:text-forest-deep">

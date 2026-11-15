@@ -225,8 +225,10 @@
 /* Hand-drawn style underline for highlighted words */
 @utility underline-warm {
   background-image: linear-gradient(
-    transparent 62%,
-    color-mix(in oklab, var(--color-peach) 70%, transparent) 62%
+    transparent 68%,
+    color-mix(in oklab, var(--color-peach) 75%, transparent) 68%,
+    color-mix(in oklab, var(--color-peach) 75%, transparent) 86%,
+    transparent 86%
   );
   padding: 0 0.08em;
 }

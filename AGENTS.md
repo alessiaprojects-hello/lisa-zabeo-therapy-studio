@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Site copy, nav and page data live in `src/content/` (pages.ts, contact.ts); routes only render them — keeps menu, footer and pages in sync from one source.
+- Section sub-pages use `<section>.$slug.tsx` dynamic routes fed by `SECTIONS`; dedicated pages (e.g. `primo-colloquio.richiedi.tsx`) are static siblings — adding a sub-page means adding data, not a route.
+- Contact requests go to WhatsApp via `buildWhatsAppUrl`; the site stores no personal data — no backend needed for a health-related practice site.
+- Heading font family is `"Mikela"` first in `--font-display`; Mikela is a licensed font, so self-host it under `public/fonts` with `@font-face` only once the owner provides the webfont files.
