@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
+import type { SectionKey } from "@/content/pages";
 
-type Crumb = { label: string; to?: `/${string}` };
+type Crumb = { label: string; to?: `/${SectionKey}` };
 
 export function PageHero({
   eyebrow,
@@ -30,7 +31,7 @@ export function PageHero({
                 <li key={c.label} className="flex items-center gap-1">
                   <ChevronRight className="size-3" />
                   {c.to ? (
-                    <a href={c.to} className="hover:text-terracotta-ink">{c.label}</a>
+                    <Link to={c.to} className="hover:text-terracotta-ink">{c.label}</Link>
                   ) : (
                     <span aria-current="page" className="text-forest-deep">{c.label}</span>
                   )}
