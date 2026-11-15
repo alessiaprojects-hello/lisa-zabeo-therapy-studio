@@ -14,7 +14,7 @@ export function PageHero({
   eyebrow: string;
   title: string;
   lead: string;
-  image?: string;
+  image?: string | undefined;
   crumbs: Crumb[];
 }) {
   return (

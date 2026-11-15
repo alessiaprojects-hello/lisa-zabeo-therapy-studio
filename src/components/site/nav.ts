@@ -11,7 +11,7 @@ export function subRoute(key: SectionKey): SubRoute {
 }
 
 export type NavChild =
-  | { kind: "sub"; to: SubRoute; slug: string; label: string; short: string; image?: string }
+  | { kind: "sub"; to: SubRoute; slug: string; label: string; short: string; image?: string | undefined }
   | { kind: "extra"; to: "/primo-colloquio/richiedi"; label: string; short: string };
 
 export type NavItem = { key: SectionKey; label: string; to: `/${SectionKey}`; children: NavChild[] };
