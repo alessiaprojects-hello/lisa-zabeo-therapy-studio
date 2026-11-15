@@ -5,7 +5,7 @@ import { CtaBand } from "./CtaBand";
 import { PageHero } from "./PageHero";
 import { Reveal } from "./Reveal";
 import { subRoute } from "./nav";
-import { EXTRA_LINKS, SECTIONS, type Section, type SubPage } from "@/content/pages";
+import { EXTRA_LINKS, type Section, type SubPage } from "@/content/pages";
 import {
   Accordion,
   AccordionContent,
@@ -80,7 +80,6 @@ export function SectionOverview({ section }: { section: Section }) {
 }
 
 export function SubPageView({ section, page }: { section: Section; page: SubPage }) {
-  const siblings = section.pages.filter((p) => p.slug !== page.slug);
   return (
     <>
       <PageHero
@@ -163,7 +162,6 @@ export function SubPageView({ section, page }: { section: Section; page: SubPage
                 ))}
               </ul>
             </div>
-            {siblings.length === 0 && null}
           </aside>
         </div>
       </section>
@@ -171,8 +169,4 @@ export function SubPageView({ section, page }: { section: Section; page: SubPage
       <CtaBand />
     </>
   );
-}
-
-export function findSection(key: Section["key"]) {
-  return SECTIONS.find((s) => s.key === key)!;
 }
